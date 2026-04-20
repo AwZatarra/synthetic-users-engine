@@ -1,0 +1,120 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Simulation {
+  id         String   @id @default(uuid())
+  name       String
+  targetUrl  String
+  objective  String
+  maxSteps   Int
+  profile    Json
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  runs       Run[]
+
+  @@map("simulations")
+}
+
+model Run {
+  id           String            @id @default(uuid())
+  simulationId String
+  status       String
+  startedAt    DateTime          @default(now())
+  finishedAt   DateTime?
+  stopReason   String?
+  createdAt    DateTime          @default(now())
+  updatedAt    DateTime          @updatedAt
+
+  simulation   Simulation        @relation(fields: [simulationId], references: [id], onDelete: Cascade)
+  steps        RunStep[]
+  summary      RunSummary?
+  issues       RunIssue[]
+  snapshots    RunStateSnapshot[]
+
+  @@index([simulationId])
+  @@map("runs")
+}
+
+model RunStep {
+  id            String   @id @default(uuid())
+  runId          String
+  stepNumber     Int
+  url            String?
+  thought        String?
+  actionType     String?
+  actionTarget   String?
+  actionValue    String?
+  confidence     Float?
+  status         String
+  errorMessage   String?
+  screenshotPath String?
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  run            Run      @relation(fields: [runId], references: [id], onDelete: Cascade)
+
+  @@index([runId, stepNumber])
+  @@unique([runId, stepNumber])
+  @@map("run_steps")
+}
+
+model RunSummary {
+  id                 String   @id @default(uuid())
+  runId               String   @unique
+  summary             String
+  objectiveCompleted  Boolean
+  stopReason          String
+  steps               Int
+  errors              Int
+  durationMs          Int
+  createdAt           DateTime @default(now())
+  updatedAt           DateTime @updatedAt
+
+  run                 Run      @relation(fields: [runId], references: [id], onDelete: Cascade)
+
+  @@map("run_summaries")
+}
+
+model RunIssue {
+  id          String   @id @default(uuid())
+  runId        String
+  type        String
+  severity    String
+  title       String
+  description String
+  step        Int
+  url         String
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  run         Run      @relation(fields: [runId], references: [id], onDelete: Cascade)
+
+  @@index([runId])
+  @@map("run_issues")
+}
+
+model RunStateSnapshot {
+  id          String   @id @default(uuid())
+  runId        String
+  stepNumber   Int?
+  url         String
+  title       String
+  visibleText Json
+  actions     Json
+  extractedAt DateTime
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  run         Run      @relation(fields: [runId], references: [id], onDelete: Cascade)
+
+  @@index([runId, extractedAt])
+  @@index([runId, stepNumber])
+  @@map("run_state_snapshots")
+}

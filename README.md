@@ -1,42 +1,42 @@
 # 🤖 SYNTHETIC USERS ENGINE
 
-Backend que simula **usuarios sintéticos impulsados por IA** para recorrer aplicaciones web de forma más realista.
+Backend that simulates **AI-powered synthetic users** to navigate web applications in a more realistic way.
 
-En lugar de depender solo de tests rígidos, este proyecto crea perfiles de usuario, navega páginas reales con navegador automatizado, toma decisiones dinámicas con LLMs, ejecuta acciones sobre la interfaz y guarda evidencia completa de cada ejecución.
+Instead of relying only on rigid tests, this project creates user profiles, navigates real pages with an automated browser, makes dynamic decisions with LLMs, executes actions on the interface, and stores complete evidence of each execution.
 
-En pocas palabras: busca que el testing sea **más cercano al comportamiento humano**, más útil para detectar fricción y más valioso para QA, producto y UX.
-
----
-
-## 🚀 Qué hace
-
-El sistema permite:
-
-- crear simulaciones con distintos perfiles de usuario
-- navegar aplicaciones web reales con **Playwright**
-- usar **LLMs** para decidir el siguiente paso según lo que ve en pantalla
-- ejecutar acciones como clics, escritura y navegación
-- guardar pasos, snapshots de UI y screenshots por ejecución
-- correr simulaciones de forma asíncrona con **BullMQ + Redis**
-- generar replay del run con contexto visual y estructurado
+In short: it aims to make testing **closer to human behavior**, more useful for detecting friction, and more valuable for QA, product, and UX.
 
 ---
 
-## ✨ Diferencial técnico
+## 🚀 What it does
 
-- combina **automatización real + decisiones con IA**
-- no se limita a scripts rígidos o tests fijos
-- deja evidencia completa del flujo:
+The system allows you to:
+
+- create simulations with different user profiles
+- navigate real web applications with **Playwright**
+- use **LLMs** to decide the next step based on what is visible on screen
+- execute actions such as clicks, typing, and navigation
+- store steps, UI snapshots, and screenshots for each execution
+- run simulations asynchronously with **BullMQ + Redis**
+- generate a replay of the run with visual and structured context
+
+---
+
+## ✨ Technical differentiators
+
+- combines **real automation + AI-driven decisions**
+- is not limited to rigid scripts or fixed tests
+- keeps complete evidence of the flow:
   - steps
   - snapshots
   - screenshots
-  - summary final
-- soporta ejecución asíncrona con cola y worker
-- está pensado para casos de **QA, producto, UX y exploración de fricción**
+  - final summary
+- supports asynchronous execution with a queue and worker
+- is designed for **QA, product, UX, and friction exploration** use cases
 
 ---
 
-## 🛠️ Tecnologías
+## 🛠️ Technologies
 
 - **Node.js**
 - **TypeScript**
@@ -50,26 +50,26 @@ El sistema permite:
 
 ---
 
-## 📦 Cómo instalarlo
+## 📦 How to install it
 
-### 1. Clonar el repositorio
+### 1. Clone the repository
 
 ```bash
 git clone https://github.com/AwZatarra/synthetic-users-engine.git
 cd synthetic-users-engine
 ```
 
-### 2. Instalar dependencias
+### 2. Install dependencies
 
 ```bash
 npm install
 ```
 
-### 3. Configurar variables de entorno
+### 3. Configure environment variables
 
-Crea tu archivo `.env` tomando como base `.env.example`.
+Create your `.env` file based on `.env.example`.
 
-Variables principales:
+Main variables:
 
 ```env
 NODE_ENV=development
@@ -92,14 +92,14 @@ DEFAULT_MAX_STEPS=12
 DEFAULT_TIMEOUT_MS=15000
 ```
 
-### 4. Generar cliente Prisma y migraciones
+### 4. Generate Prisma client and migrations
 
 ```bash
 npm run prisma:generate
 npm run prisma:migrate -- --name init
 ```
 
-### 5. Instalar Chromium para Playwright
+### 5. Install Chromium for Playwright
 
 ```bash
 npm run playwright:install
@@ -107,25 +107,25 @@ npm run playwright:install
 
 ---
 
-## ▶️ Cómo arrancarlo
+## ▶️ How to run it
 
-### 1. Levantar PostgreSQL y Redis
+### 1. Start PostgreSQL and Redis
 
-Si usas Docker:
+If you use Docker:
 
 ```bash
 docker compose up -d postgres redis
 ```
 
-### 2. Levantar la API
+### 2. Start the API
 
 ```bash
 npm run dev
 ```
 
-### 3. Levantar el worker
+### 3. Start the worker
 
-En otra terminal:
+In another terminal:
 
 ```bash
 npm run worker:runs
@@ -133,9 +133,9 @@ npm run worker:runs
 
 ---
 
-## ✅ Cómo probarlo rápido
+## ✅ How to test it quickly
 
-### 1. Crear una simulación
+### 1. Create a simulation
 
 ```bash
 curl -X POST http://localhost:3025/api/v1/simulations \
@@ -143,12 +143,12 @@ curl -X POST http://localhost:3025/api/v1/simulations \
   -d '{
     "name": "novice-user-run",
     "targetUrl": "https://example.com",
-    "objective": "Explorar la página y detectar fricción o bloqueos",
+    "objective": "Explore the page and detect friction or blockers",
     "maxSteps": 8,
     "profile": {
       "id": "profile-1",
-      "label": "Usuario novato curioso",
-      "persona": "Usuario con poca experiencia digital, curioso pero inseguro",
+      "label": "Curious novice user",
+      "persona": "User with little digital experience, curious but uncertain",
       "experienceLevel": "novice",
       "behaviorStyle": "curious",
       "patienceScore": 0.6,
@@ -158,7 +158,7 @@ curl -X POST http://localhost:3025/api/v1/simulations \
   }'
 ```
 
-### 2. Crear un run
+### 2. Create a run
 
 ```bash
 curl -X POST http://localhost:3025/api/v1/runs \
@@ -168,19 +168,19 @@ curl -X POST http://localhost:3025/api/v1/runs \
   }'
 ```
 
-### 3. Encolar el run
+### 3. Enqueue the run
 
 ```bash
 curl -X POST http://localhost:3025/api/v1/runs/RUN_ID/enqueue
 ```
 
-### 4. Consultar el job
+### 4. Check the job
 
 ```bash
 curl http://localhost:3025/api/v1/runs/RUN_ID/job
 ```
 
-### 5. Ver replay del run
+### 5. View the run replay
 
 ```bash
 curl http://localhost:3025/api/v1/runs/RUN_ID/replay
@@ -188,44 +188,44 @@ curl http://localhost:3025/api/v1/runs/RUN_ID/replay
 
 ---
 
-## 📌 Estado actual
+## 📌 Current status
 
-Implementado y validado en el proyecto:
+Implemented and validated in the project:
 
-- simulaciones persistidas
-- runs persistidos
-- steps persistidos
-- summary persistido
-- issues persistidos
-- snapshots persistidos
-- screenshots persistidos
-- navegación real con Playwright
-- decisiones con LLM
-- ejecución real de acciones
+- persisted simulations
+- persisted runs
+- persisted steps
+- persisted summary
+- persisted issues
+- persisted snapshots
+- persisted screenshots
+- real navigation with Playwright
+- LLM-based decisions
+- real action execution
 - auto-run
-- cola asíncrona con BullMQ + Redis
-- replay lógico y visual por run
+- asynchronous queue with BullMQ + Redis
+- logical and visual replay per run
 
 ---
 
-## 💡 Valor del proyecto
+## 💡 Project value
 
-Synthetic Users Engine demuestra experiencia real en:
+Synthetic Users Engine demonstrates real experience in:
 
 - backend engineering
-- automatización inteligente
-- agentes con LLM
-- testing más realista
-- arquitectura con colas y workers
-- persistencia y trazabilidad de ejecuciones
-- análisis de fricción y comportamiento de usuario
+- intelligent automation
+- LLM agents
+- more realistic testing
+- architecture with queues and workers
+- execution persistence and traceability
+- friction and user behavior analysis
 
-No es solo un script de automatización.
-Es una base realista para simular **usuarios con comportamiento dinámico**, capturar evidencia y convertir esa ejecución en información útil para producto y QA.
+It is not just an automation script.
+It is a realistic foundation for simulating **users with dynamic behavior**, capturing evidence, and turning that execution into useful information for product and QA.
 
 ---
 
-## 👨‍💻 Autor
+## 👨‍💻 Author
 
 **Pool Rivera Molina**
 
